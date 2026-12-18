@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Travel vocabulary: spelling worksheet</title>
+<meta name="claude:search" content="Interactive English spelling worksheet on travel vocabulary (trains, tickets, journeys). Tab 1 has words to memorise; tab 2 has words that follow British spelling rules, with the rule shown after checking. Ukrainian translations, type-in boxes and check buttons.">
+<style>
+:root{--bg:#fafaf7;--fg:#222;--mut:#666;--card:#fff;--line:#d8d8d0;--ac:#2a5db0;--ok:#1d7a3a;--okbg:#e4f4ea;--no:#b3261e;--nobg:#fbe9e7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1c1e;--fg:#e8e8e4;--mut:#a0a0a0;--card:#26282b;--line:#40434a;--ac:#8ab4f8;--ok:#7fd49a;--okbg:#1f3a2a;--no:#f2958d;--nobg:#432522}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:.2em 0}
+.sub{color:var(--mut);margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.row{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}
+.n{color:var(--mut)}
+.ua{font-weight:600}
+.hint{color:var(--mut);font-size:.9rem}
+.ctl{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:11em;max-width:100%}
+.ctl button,.bar button{font:inherit;padding:6px 12px;border:1px solid var(--ac);background:none;color:var(--ac);border-radius:6px;cursor:pointer}
+.res{grid-column:2;font-size:.95rem;border-radius:6px;padding:0}
+.res.ok,.res.no{padding:6px 8px}
+.res.ok{background:var(--okbg);color:var(--ok)}
+.res.no{background:var(--nobg);color:var(--no)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.score{margin-left:auto;color:var(--mut)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Travel vocabulary: spelling</h1>
+<p class="sub">Read the Ukrainian, type the English word, then press Check.</p>
+<div class="tabs">
+<button id="t1" class="on">1. Words to memorise</button>
+<button id="t2">2. Words with rules</button>
+</div>
+<div id="p1"></div>
+<div id="p2" hidden></div>
+</main>
+<script>
+var A=[
+["journey","подорож","jour-ney: ou, then ey"],
+["quarter","чверть","qu + ar + ter"],
+["weather","погода","wea-ther: ea + th"],
+["already","вже","one word, one l"],
+["tomorrow","завтра","one m, two r"],
+["uncle","дядько","-cle ending"],
+["museum","музей","mu-se-um"],
+["library","бібліотека","li-BRA-ry: br"],
+["customer","клієнт, покупець","cus-tom-er"],
+["children","діти","irregular plural of child"],
+["afford","дозволити собі","af-ford: ff"],
+["machine","апарат, машина","ch says sh"],
+["tired","втомлений","-ire + d"],
+["bought","купив(ла)","irregular past of buy: ough"],
+["began","почав(ла)","irregular past of begin"],
+["broke","зламався (past of break)","irregular past of break"],
+["emergency","надзвичайна ситуація","emer-gen-cy: gen, cy"],
+["reliable","надійний","rely → reli-able"],
+["excellent","чудовий","ex-cel-lent: ll"],
+["accident","аварія","ac-ci-dent: cc"],
+["original","початковий, первісний","o-rig-i-nal"],
+["personal","особистий","per-son-al"],
+["usually","зазвичай","usu-al-ly: ll"],
+["touch","торкатися","tou-ch: ou says u"]
+];
+var B=[
+["change","змінювати, пересідати","Soft g at the end of a word is spelled -ge (not -j).",""],
+["bridge","міст","The /dʒ/ sound straight after a short vowel is spelled -dge.",""],
+["delay","затримка","The sound /eɪ/ at the end of a word is spelled -ay (not -ai).",""],
+["delayed","затримався","Vowel + y: keep the y and add -ed.","delay + ed"],
+["driver","водій","Drop the silent e before a suffix that starts with a vowel.","drive + er"],
+["fight","бійка","-igh- makes the long /aɪ/ sound, usually before t (night, light).",""],
+["flight","політ, рейс","-igh- makes the long /aɪ/ sound, usually before t (night, light).",""],
+["fighting","бились","Adding -ing to a word ending in two consonants: no change.","fight + ing"],
+["arrived","приїхали","Verb ends in silent e: add only -d.","arrive + ed"],
+["promised","пообіцяв","Verb ends in silent e: add only -d.","promise + ed"],
+["stopped","зупинився","One syllable, short vowel, one final consonant: double it before -ed.","stop + ed"],
+["buses","автобуси","Nouns ending in -s, -ss, -x, -ch, -sh add -es in the plural.","bus (plural)"],
+["classes","класи","Nouns ending in -s, -ss, -x, -ch, -sh add -es in the plural.","class (plural)"],
+["journeys","подорожі","Vowel + y: just add -s in the plural.","journey (plural)"],
+["cities","міста","Consonant + y: change y to i and add -es.","city (plural)"],
+["plane","літак","Magic e: the final e makes the vowel say its name (a-e).",""],
+["safe","безпечний","Magic e: the final e makes the vowel say its name (a-e).",""],
+["single","квиток в один бік","Words ending in the sound /gl/ after a consonant usually end in -gle.",""],
+["station","станція","The ending /ʃn/ is usually spelled -tion.",""],
+["identification","посвідчення особи","The ending /ʃn/ is usually spelled -tion (identify → identification).",""],
+["wrong","неправильний","wr- at the start of a word: the w is silent.",""],
+["wrote","написав","wr- at the start: silent w. Plus magic e (o-e).","past of write"],
+["waited","чекали","/eɪ/ in the middle of a word is often spelled -ai-.","wait + ed"],
+["cheaper","дешевший","Short adjective: add -er, no change to the base word.","cheap + er"],
+["centre","центр","British spelling: -re at the end (American: -ter).",""],
+["travelling","подорожуючи","British spelling: final l after a vowel is doubled before a suffix.","travel + ing"]
+];
+function ini(w){return w[0]+" "+new Array(w.length).join("_ ")+"("+w.length+")"}
+function build(el,data,useRule){
+ var h='<div class="bar"><button data-a="all">Check all</button><button data-a="reset">Reset</button><span class="score"></span></div>';
+ data.forEach(function(d,i){
+  var hint=useRule?d[3]:d[2];
+  h+='<div class="row" data-i="'+i+'"><div class="n">'+(i+1)+'</div><div><span class="ua">'+d[1]+'</span>'+(hint&&useRule?' <span class="hint">('+hint+')</span>':'')+'</div>'+
+  '<div class="ctl"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+ini(d[0])+'"><button data-a="one">Check</button></div>'+
+  '<div class="res" hidden></div></div>';
+ });
+ el.innerHTML=h;
+ function one(row){
+  var d=data[row.getAttribute("data-i")],v=row.querySelector("input").value.trim().toLowerCase(),r=row.querySelector(".res"),ok=v===d[0];
+  r.hidden=false;r.className="res "+(ok?"ok":"no");
+  var t=ok?"✓ Correct: <b>"+d[0]+"</b>":"✗ Correct spelling: <b>"+d[0]+"</b>";
+  if(useRule)t+="<br>Rule: "+d[2];else t+="<br>Remember: "+d[2];
+  r.innerHTML=t;return ok;
+ }
+ function score(){
+  var n=el.querySelectorAll(".res.ok").length;
+  el.querySelector(".score").textContent=n+" / "+data.length+" correct";
+ }
+ el.addEventListener("click",function(e){
+  var a=e.target.getAttribute("data-a");if(!a)return;
+  if(a==="one"){one(e.target.closest(".row"));score()}
+  if(a==="all"){el.querySelectorAll(".row").forEach(one);score()}
+  if(a==="reset"){el.querySelectorAll(".row").forEach(function(r){r.querySelector("input").value="";var x=r.querySelector(".res");x.hidden=true;x.className="res"});score()}
+ });
+ el.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"){one(e.target.closest(".row"));score()}});
+}
+build(document.getElementById("p1"),A,false);
+build(document.getElementById("p2"),B,true);
+function show(n){
+ document.getElementById("p1").hidden=n!==1;document.getElementById("p2").hidden=n!==2;
+ document.getElementById("t1").className=n===1?"on":"";document.getElementById("t2").className=n===2?"on":"";
+}
+document.getElementById("t1").onclick=function(){show(1)};
+document.getElementById("t2").onclick=function(){show(2)};
+</script>
+</body>
+</html>
